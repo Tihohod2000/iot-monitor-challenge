@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.webhooks import router as webhook_router
 from app.api.events import router as events_router
+from app.models import init_db
 
 app = FastAPI(
     title="IoT Monitor",
@@ -20,6 +21,12 @@ app.add_middleware(
 
 app.include_router(webhook_router, prefix="/webhooks", tags=["webhooks"])
 app.include_router(events_router, prefix="/api", tags=["events"])
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Инициализация БД при старте."""
+    init_db()
 
 
 @app.get("/health")
