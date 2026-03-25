@@ -12,3 +12,5 @@ celery_app.conf.update(
     accept_content=["json"],
     task_track_started=True,
 )
+
+from app.tasks.process import process_sensor_event  # noqa: F401
